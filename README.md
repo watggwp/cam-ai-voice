@@ -1,36 +1,134 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📷 Camera → 🤖 AI → 🔊 Voice  
+## Web Application for AI-powered Place Recognition & Voice Guide
 
-## Getting Started
+โครงการนี้เป็น **เว็บแอปพลิเคชันต้นแบบ (Prototype)**  
+ที่ใช้ **กล้องของอุปกรณ์ + AI Vision** เพื่อวิเคราะห์ภาพสถานที่จริง  
+และ **อธิบายสถานที่ออกมาเป็นเสียงภาษาไทยทันที**
 
-First, run the development server:
+ผู้ใช้ไม่ต้องพิมพ์ ไม่ต้องเลือกเมนู  
+เพียงแค่ **เปิดเว็บ → หันกล้อง → กดสแกน → ฟังเสียง**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+เหมาะสำหรับแนวคิด:
+- Tourism AI
+- Smart City
+- Interactive Learning
+- AI Guide / AR-like Experience
+
+---
+
+## 🎯 แนวคิดหลัก (Core Concept)
+
+> **“ภาพที่กล้องเห็น = สิ่งที่ AI อธิบาย”**
+
+- ผู้ใช้ **ไม่ต้องเลือกสถานที่**
+- AI วิเคราะห์จาก
+  - ภาพจากกล้องจริง
+  - บริบทตำแหน่ง (GPS)
+- ระบบอธิบายผลลัพธ์เป็น **เสียงพูด (Voice-first UI)**
+
+---
+
+## ✨ คุณสมบัติหลัก (Features)
+
+- 📸 เปิดกล้องผ่านเว็บเบราว์เซอร์
+- 🧠 วิเคราะห์ภาพด้วย AI Vision (Google Gemini)
+- 🔊 พูดอธิบายผลลัพธ์เป็นเสียงภาษาไทย
+- 📍 ใช้ตำแหน่ง GPS เพื่อเพิ่มบริบท
+- 🎨 UI ทันสมัย มี Animation และลูกเล่น
+- 🌐 ใช้งานผ่านเว็บ ไม่ต้องติดตั้งแอป
+
+---
+
+## 🛠 เทคโนโลยีที่ใช้ (Tech Stack)
+
+### Frontend
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- Web Speech API (Text-to-Speech)
+- Camera API
+- Geolocation API
+
+### Backend
+- Next.js API Route (Node.js)
+- Google Gemini Vision API
+
+---
+
+## 📂 โครงสร้างโปรเจกต์
+
+```
+cam-ai-voice/
+├─ app/
+│ ├─ api/
+│ │ └─ identify/
+│ │    └─ route.ts
+│ ├─ globals.css
+│ └─ page.tsx
+├─ next.config.js
+├─ .env.local
+├─ package.json
+└─ README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ การติดตั้ง (Installation)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1) ติดตั้ง Node.js
+แนะนำ **Node.js v18 ขึ้นไป**
 
-## Learn More
+```bash
+node -v
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 2) สร้างโปรเจกต์ Next.js
+```bash
+npx create-next-app@latest cam-ai-voice
+cd cam-ai-voice
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3) ติดตั้ง Gemini SDK
+```bash
+npm install @google/generative-ai
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4) ตั้งค่า API Key
+สร้างไฟล์ `.env.local`
 
-## Deploy on Vercel
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 5) รันโปรเจกต์
+```bash
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+เปิดเว็บ: http://localhost:3000
+
+---
+
+## ▶️ วิธีการใช้งาน (How to Use)
+
+1. เปิดเว็บผ่านมือถือหรือคอมพิวเตอร์
+2. อนุญาตการเข้าถึง กล้อง และ ตำแหน่ง
+3. หันกล้องไปยังสถานที่
+4. กด **สแกนสถานที่**
+5. ระบบจะพูดอธิบายออกเสียงภาษาไทยทันที
+
+---
+
+## 🧪 สถานะโครงการ
+
+- ✅ Prototype ใช้งานได้จริง
+- ✅ รองรับมือถือ
+- ✅ เหมาะสำหรับการเรียน / การประกวด
+
+---
+
+## 👨‍💻 ผู้พัฒนา
+
+โครงการต้นแบบเพื่อการศึกษา  
+ภายใต้แนวคิด **AI + Tourism + Interactive Experience**
