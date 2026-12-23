@@ -11,9 +11,17 @@ function speakTH(text: string) {
 
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "th-TH";
-    u.rate = 1.0;
-    u.pitch = 1.0;
-    u.volume = 1.0;
+    // ปรับเสียงให้เหมาะแต่ละภาษา
+    if (u.lang === "th-TH") {
+        u.rate = 0.88;
+        u.pitch = 1.15;
+    } else if (u.lang === "en-US") {
+        u.rate = 0.95;
+        u.pitch = 1.0;
+    } else if (u.lang === "ja-JP") {
+        u.rate = 0.9;
+        u.pitch = 1.05;
+    }
 
     const speakNow = () => {
         const voices = window.speechSynthesis.getVoices();
